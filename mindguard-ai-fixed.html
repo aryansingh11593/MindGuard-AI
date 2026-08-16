@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MindGuard AI — Mental Wellness Monitoring</title>
+<style>
+:root{--teal:#0d9488;--teal2:#14b8a6;--ink:#1c1917;--muted:#57534e;--bg:#fafaf9;--card:#fff;--line:#e7e5e4;--danger:#dc2626;--amber:#d97706}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.container{max-width:1180px;margin:auto;padding:0 24px}.topbar{height:70px;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#14b8a6,#0f766e);color:#fff;display:grid;place-items:center;font-size:21px}
+.btn{border:0;border-radius:11px;padding:12px 18px;font-weight:700;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:hover{transform:translateY(-1px)}.primary{background:linear-gradient(135deg,var(--teal2),var(--teal));color:#fff;box-shadow:0 8px 20px rgba(13,148,136,.18)}.secondary{background:#f5f5f4;color:var(--ink)}.outline{background:#fff;color:var(--teal);border:1px solid #99f6e4}.danger{background:#fee2e2;color:#991b1b}
+.hero{padding:88px 0 70px;background:radial-gradient(circle at 15% 20%,#ccfbf1 0,transparent 32%),linear-gradient(135deg,#fafaf9,#f0fdfa)}
+.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.04em;margin:16px 0}.hero p{font-size:19px;color:var(--muted);max-width:700px;line-height:1.7}.pill{display:inline-block;background:#ccfbf1;color:#0f766e;border-radius:999px;padding:8px 13px;font-weight:700;font-size:13px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}.hero-visual{margin-top:50px;border:1px solid #99f6e4;border-radius:28px;background:linear-gradient(145deg,#ccfbf1,#fff);padding:34px;min-height:260px;display:grid;place-items:center;text-align:center;box-shadow:0 25px 70px rgba(15,118,110,.12)}
+.grid{display:grid;gap:18px}.features{grid-template-columns:repeat(3,1fr);padding:55px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 5px 20px rgba(28,25,23,.035)}.feature-icon{font-size:30px;margin-bottom:14px}.muted{color:var(--muted)}.small{font-size:13px}.section-title{font-size:28px;margin:0 0 8px}
+.disclaimer{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:14px;padding:14px;font-size:13px;line-height:1.5}
+footer{background:#1c1917;color:#d6d3d1;padding:38px 0;margin-top:30px}.footer-links{display:flex;gap:22px;flex-wrap:wrap}.footer-links a{color:#d6d3d1;text-decoration:none}
+.auth{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#fafaf9,#f0fdfa)}.auth-card{width:min(430px,100%)}.field{margin:13px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff;outline:none}.field input:focus,.field textarea:focus{border-color:var(--teal2);box-shadow:0 0 0 3px #ccfbf1}.error{color:#b91c1c;font-size:13px;margin-top:8px}
+.app{min-height:100vh;display:flex}.sidebar{width:250px;background:#fff;border-right:1px solid var(--line);padding:22px 15px;position:fixed;inset:0 auto 0 0;z-index:30}.side-nav{margin-top:30px;display:grid;gap:5px}.nav-btn{width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:11px 13px;color:#57534e;font-weight:600}.nav-btn:hover,.nav-btn.active{background:#f0fdfa;color:#0f766e}.side-bottom{position:absolute;bottom:18px;left:15px;right:15px;display:grid;gap:7px}.main{margin-left:250px;min-width:0;flex:1}.mobilebar{display:none}.content{padding:28px;max-width:1400px;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.stats{grid-template-columns:repeat(5,1fr)}.stat-value{font-size:29px;font-weight:800;margin-top:4px}.stat{min-height:120px}.stat.mood{background:linear-gradient(135deg,#eff6ff,#fff)}.stat.stress{background:linear-gradient(135deg,#fffbeb,#fff)}.stat.sleep{background:linear-gradient(135deg,#f5f3ff,#fff)}.stat.energy{background:linear-gradient(135deg,#fff7ed,#fff)}.stat.wellness{background:linear-gradient(135deg,#f0fdfa,#fff)}
+.charts{grid-template-columns:1fr 1fr;margin-top:18px}.chart{height:300px;position:relative}.chart svg{width:100%;height:240px;overflow:visible}.chart-grid{stroke:#e7e5e4;stroke-width:1}.chart-line{fill:none;stroke:var(--teal);stroke-width:3}.chart-area{fill:#ccfbf1;opacity:.65}.axis{font-size:11px;fill:#78716c}.insights{grid-template-columns:1fr 1fr;margin-top:18px}.checkin-layout{max-width:760px;margin:auto}.progress{height:8px;background:#e7e5e4;border-radius:999px;overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,var(--teal2),var(--teal));transition:.25s}.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.mood-btn{border:2px solid var(--line);background:#fafaf9;border-radius:14px;padding:16px 8px}.mood-btn.selected{border-color:var(--teal2);background:#f0fdfa;transform:translateY(-2px)}.emoji{font-size:32px;display:block;margin-bottom:7px}.range{width:100%;accent-color:var(--teal)}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:25px}.success{text-align:center;padding:35px}.success .big{font-size:55px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}.tab{border:1px solid var(--line);background:#fff;padding:9px 13px;border-radius:9px}.tab.active{background:#ccfbf1;color:#0f766e;border-color:#99f6e4}.journal-item{display:flex;justify-content:space-between;gap:15px}.tag{display:inline-block;padding:4px 8px;border-radius:999px;background:#f5f5f4;font-size:12px;margin:3px 3px 0 0}.wellness-grid{grid-template-columns:repeat(3,1fr)}.recommendation{min-height:180px}.settings-row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}.toggle{width:48px;height:26px;border:0;border-radius:999px;background:#d6d3d1;padding:3px}.toggle span{display:block;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.toggle.on{background:var(--teal)}.toggle.on span{transform:translateX(22px)}
+.toast{position:fixed;right:20px;bottom:20px;background:#1c1917;color:#fff;padding:13px 16px;border-radius:11px;z-index:100;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+@media(max-width:900px){.features,.wellness-grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(3,1fr)}.charts,.insights{grid-template-columns:1fr}.sidebar{display:none}.main{margin-left:0}.mobilebar{display:flex;height:64px;background:#fff;border-bottom:1px solid var(--line);align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:25}.content{padding:20px}.page-head{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.features,.wellness-grid,.stats{grid-template-columns:1fr 1fr}.moods{grid-template-columns:repeat(3,1fr)}.hero{padding-top:55px}.hero-visual{min-height:200px}.content{padding:15px}.card{padding:17px}.stats .stat:last-child{grid-column:span 2}.actions{flex-wrap:wrap}.actions .btn{flex:1}.hero h1{font-size:45px}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+"use strict";
+
+const KEY="mindguard_ai_v2";
+const moodInfo={
+ great:{emoji:"😄",label:"Great",score:95},good:{emoji:"🙂",label:"Good",score:75},
+ okay:{emoji:"😐",label:"Okay",score:55},low:{emoji:"🙁",label:"Low",score:35},
+ veryLow:{emoji:"😔",label:"Very Low",score:15}
+};
+const defaultData=()=>Array.from({length:30},(_,i)=>{
+ const d=new Date();d.setDate(d.getDate()-(29-i));
+ const moods=["great","good","okay","good","great","okay","low"];
+ const mood=moods[Math.floor(Math.random()*moods.length)];
+ const stress=Math.floor(Math.random()*6)+2, sleep=Math.round((6+Math.random()*3)*10)/10, energy=Math.floor(Math.random()*6)+4;
+ return {date:d.toISOString().slice(0,10),mood,stress,sleep,energy,wellness:Math.round((moodInfo[mood].score+(10-stress)*5+energy*5+sleep*4)/4)};
+});
+let state=load()||{page:"landing",user:null,data:defaultData(),journal:[],reminders:true};
+
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function today(){return new Date().toISOString().slice(0,10)}
+function avg(a){return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0}
+function toast(msg){const el=document.createElement("div");el.className="toast";el.textContent=msg;document.body.appendChild(el);setTimeout(()=>el.remove(),2200)}
+function go(page){state.page=page;save();render();window.scrollTo(0,0)}
+function logout(){state.user=null;state.page="landing";save();render()}
+function icon(i){return {brain:"🧠",heart:"♥",chart:"↗",shield:"🛡",check:"✓",book:"📖",zap:"⚡",settings:"⚙",logout:"↪",bell:"🔔"}[i]||"•"}
+
+function Button({text,on,kind="primary",type="button",disabled=false}){return `<button type="${type}" class="btn ${kind}" ${disabled?"disabled":""} data-action="${on||""}">${text}</button>`}
+function Card(content,cls=""){return `<div class="card ${cls}">${content}</div>`}
+
+function landing(){
+return `<header class="topbar"><div class="container" style="width:100%;display:flex;justify-content:space-between;align-items:center"><div class="brand"><span class="logo">🧠</span>MindGuard AI</div>${Button({text:"Sign In",on:"auth"})}</div></header>
+<main>
+<section class="hero"><div class="container">
+<span class="pill">✨ AI-Powered Mental Wellness</span>
+<h1>Understand Your Mind.<br>Improve Your Well-Being.</h1>
+<p>Track mood, stress, sleep and energy in one calm, privacy-first dashboard. MindGuard AI turns your daily check-ins into understandable wellness patterns and practical suggestions.</p>
+<div class="hero-actions">${Button({text:"Start Your Wellness Check →",on:"auth"})}${Button({text:"Explore How It Works",on:"features",kind:"outline"})}</div>
+<div class="hero-visual"><div><div style="font-size:72px">🧠</div><h2 style="margin:8px 0">A clearer picture of your well-being</h2><p class="muted">Simple check-ins → useful patterns → healthier habits.</p></div></div>
+<div class="disclaimer"><b>Important:</b> MindGuard AI is a wellness-support tool. It does not diagnose or treat mental-health conditions and is not an emergency service.</div>
+</div></section>
+<section id="features" class="container grid features">
+${Card(`<div class="feature-icon">🧠</div><h3>AI Mood Analysis</h3><p class="muted">Record how you feel and receive clear, non-diagnostic summaries.</p>`)}
+${Card(`<div class="feature-icon">📈</div><h3>Pattern Detection</h3><p class="muted">See how mood, stress, sleep and energy change over time.</p>`)}
+${Card(`<div class="feature-icon">🛡️</div><h3>Privacy First</h3><p class="muted">Your demo data stays in your browser and can be deleted at any time.</p>`)}
+</section>
+</main><footer><div class="container"><div class="brand" style="color:#fff;margin-bottom:15px"><span class="logo">🧠</span>MindGuard AI</div><div class="footer-links"><a href="#" data-action="privacy">Privacy</a><a href="#" data-action="privacy">Safety</a><a href="#" data-action="privacy">Terms</a></div><p class="small" style="margin-top:22px">© 2026 MindGuard AI. Wellness monitoring for better self-awareness.</p></div></footer>`;
+}
+
+function auth(){
+return `<div class="auth"><div class="card auth-card"><div style="text-align:center;margin-bottom:22px"><div class="brand" style="justify-content:center"><span class="logo">🧠</span>MindGuard AI</div><h2 id="authTitle">Welcome Back</h2><p class="muted" id="authSub">Monitor your mental wellness</p></div>
+<form id="authForm">
+<div id="nameField" class="field hidden"><label>Full Name</label><input id="name" placeholder="Your name"></div>
+<div class="field"><label>Email</label><input id="email" type="email" required placeholder="you@example.com"></div>
+<div class="field"><label>Password</label><input id="password" type="password" required minlength="6" placeholder="At least 6 characters"></div>
+<div id="authError" class="error"></div>
+<button class="btn primary" style="width:100%;margin-top:5px" type="submit" id="authSubmit">Sign In</button></form>
+<div style="text-align:center;margin-top:17px"><button class="btn outline" id="switchAuth" style="border:0">Don't have an account? Sign up</button></div>
+<div style="margin-top:18px"><button class="btn secondary" style="width:100%" data-action="landing">← Back</button></div>
+</div></div>`;
+}
+
+function shell(content){
+const items=[["dashboard","⌂","Dashboard"],["checkin","✓","Daily Check-In"],["insights","↗","Insights"],["journal","📖","Journal"],["wellness","⚡","Wellness Hub"],["privacy","🛡","Privacy"]];
+return `<div class="app"><aside class="sidebar"><div class="brand"><span class="logo">🧠</span>MindGuard</div><nav class="side-nav">${items.map(x=>`<button class="nav-btn ${state.page===x[0]?"active":""}" data-action="${x[0]}">${x[1]} ${x[2]}</button>`).join("")}</nav><div class="side-bottom"><button class="nav-btn" data-action="privacy">⚙ Settings</button><button class="nav-btn" style="color:#b91c1c" data-action="logout">↪ Logout</button></div></aside>
+<main class="main"><div class="mobilebar"><div class="brand"><span class="logo">🧠</span>MindGuard</div><button class="btn secondary" data-action="privacy">⚙</button></div>${content}</main></div>`;
+}
+
+function dashboard(){
+const d=state.data[state.data.length-1], last=state.data.slice(-7);
+const wellness=Math.max(0,Math.min(100,avg(last.map(x=>x.wellness))));
+return shell(`<div class="content"><div class="page-head"><div><h1 style="margin:0">Good day, ${esc(state.user.name)} 👋</h1><p class="muted">Here is your recent wellness overview.</p></div>${Button({text:"＋ Daily Check-In",on:"checkin"})}</div>
+<div class="grid stats">
+${Card(`<span class="muted small">Mood</span><div class="stat-value">${moodInfo[d.mood].emoji}</div><span class="small muted">${moodInfo[d.mood].label}</span>`,"stat mood")}
+${Card(`<span class="muted small">Stress</span><div class="stat-value">${d.stress}/10</div><span class="small muted">lower is calmer</span>`,"stat stress")}
+${Card(`<span class="muted small">Sleep</span><div class="stat-value">${d.sleep}h</div><span class="small muted">last check-in</span>`,"stat sleep")}
+${Card(`<span class="muted small">Energy</span><div class="stat-value">${d.energy}/10</div><span class="small muted">self-reported</span>`,"stat energy")}
+${Card(`<span class="muted small">Wellness</span><div class="stat-value">${wellness}%</div><span class="small muted">recent average</span>`,"stat wellness")}
+</div>
+<div class="grid charts">${Card(`<h3>7-Day Mood Trend</h3>${chart(last,"mood","Mood score",true)}`,"chart")}${Card(`<h3>Stress Levels</h3>${chart(last,"stress","Stress",false)}`,"chart")}</div>
+<div class="grid insights">${Card(`<h3>⚡ AI Insight</h3><p class="muted">${insight(last)}</p><p class="small muted">Pattern-based wellness guidance, not a diagnosis.</p>`)}${Card(`<h3>Today's Check-In</h3><p class="muted">Take about 2 minutes to record how you are feeling today.</p>${Button({text:"Start Check-In →",on:"checkin"})}`)}</div>
+${Card(`<h3>Recent Patterns</h3><div style="display:grid;gap:10px"><div>✓ <b>Sleep:</b> ${sleepInsight(state.data)}</div><div>↗ <b>Stress:</b> ${stressInsight(state.data)}</div><div>♥ <b>Consistency:</b> You have ${state.data.length} wellness entries in this demo.</div></div>`)}
+</div>`);
+}
+function chart(data,key,label,mood){
+let vals=data.map(x=>mood?moodInfo[x.mood].score:x[key]), max=mood?100:10,min=mood?0:0;
+let w=760,h=220,p=28,step=(w-2*p)/Math.max(1,vals.length-1);
+let pts=vals.map((v,i)=>[p+i*step,h-p-(v-min)/(max-min)*(h-2*p)]);
+let poly=pts.map(p=>p.join(",")).join(" ");
+let area=`${p},${h-p} ${poly} ${pts[pts.length-1][0]},${h-p}`;
+return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><line x1="${p}" y1="${p}" x2="${w-p}" y2="${p}" class="chart-grid"/><line x1="${p}" y1="${h/2}" x2="${w-p}" y2="${h/2}" class="chart-grid"/><line x1="${p}" y1="${h-p}" x2="${w-p}" y2="${h-p}" class="chart-grid"/><polygon points="${area}" class="chart-area"/><polyline points="${poly}" class="chart-line"/>${pts.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="#0d9488"><title>${data[i].dateLabel||data[i].date}: ${vals[i]}</title></circle>`).join("")}<text x="${p}" y="${h-4}" class="axis">${data[0].date.slice(5)}</text><text x="${w-p}" y="${h-4}" text-anchor="end" class="axis">${data[data.length-1].date.slice(5)}</text></svg><div class="small muted">${label}: ${mood?"0–100":"1–10"} • hover points for values</div>`;
+}
+function insight(d){let s=avg(d.map(x=>x.stress)),sl=avg(d.map(x=>x.sleep)),e=avg(d.map(x=>x.energy));if(s>=7)return"Your recent stress reports are relatively high. Consider scheduling short breaks and reviewing what is taking most of your attention.";if(sl<6.5)return"Your recent sleep reports are on the lower side. A consistent wind-down routine may be worth trying.";if(e>=7)return"Your recent energy reports are fairly steady. Notice which routines seem to support that consistency.";return"Your recent check-ins look fairly balanced. Keep observing how sleep, stress and daily routines relate to your mood."}
+function sleepInsight(d){let a=d.filter(x=>x.sleep>=8),b=d.filter(x=>x.sleep<8);return a.length&&b.length?`Mood scores were ${avg(a.map(x=>moodInfo[x.mood].score))>avg(b.map(x=>moodInfo[x.mood].score))?"higher":"similar"} on your 8+ hour sleep days.`:"Keep logging sleep to reveal a clearer pattern."}
+function stressInsight(d){let a=avg(d.slice(-7).map(x=>x.stress)),b=avg(d.slice(-14,-7).map(x=>x.stress));return b?`Your last 7-day average is ${a}/10 versus ${b}/10 the previous week.`:`Your recent stress average is ${a}/10.`}
+
+function checkin(){
+const c=state.checkDraft||{step:1,mood:null,stress:5,sleep:"good",energy:5,notes:""};
+state.checkDraft=c;
+if(c.done)return shell(`<div class="content checkin-layout">${Card(`<div class="success"><div class="big">✓</div><h2>Check-In Complete</h2><p class="muted">Your entry was saved locally in this browser.</p><div class="disclaimer" style="text-align:left;margin:18px 0"><b>AI wellness summary:</b> ${summary(c)}</div>${Button({text:"Back to Dashboard",on:"dashboard"})}</div>`)}</div>`);
+let body="";
+if(c.step===1)body=`<h2>How are you feeling today?</h2><p class="muted">Choose the closest match.</p><div class="moods">${Object.entries(moodInfo).map(([k,v])=>`<button class="mood-btn ${c.mood===k?"selected":""}" data-mood="${k}"><span class="emoji">${v.emoji}</span>${v.label}</button>`).join("")}</div>`;
+if(c.step===2)body=`<h2>How stressed do you feel?</h2><p class="muted">1 is not stressed; 10 is very stressed.</p><input id="stress" class="range" type="range" min="1" max="10" value="${c.stress}"><div style="text-align:center;font-size:34px;font-weight:800;color:var(--teal)">${c.stress}</div>`;
+if(c.step===3)body=`<h2>How was your sleep?</h2><div class="grid" style="grid-template-columns:repeat(2,1fr)">${[["very-poor","Very Poor","😴"],["poor","Poor","😐"],["average","Average","🙂"],["good","Good","😊"],["excellent","Excellent","🌟"]].map(x=>`<button class="mood-btn ${c.sleep===x[0]?"selected":""}" data-sleep="${x[0]}"><span class="emoji">${x[2]}</span>${x[1]}</button>`).join("")}</div>`;
+if(c.step===4)body=`<h2>How would you describe your energy?</h2><p class="muted">1 is very low; 10 is very high.</p><input id="energy" class="range" type="range" min="1" max="10" value="${c.energy}"><div style="text-align:center;font-size:34px;font-weight:800;color:var(--teal)">${c.energy}</div>`;
+if(c.step===5)body=`<h2>Would you like to tell us more?</h2><p class="muted">Optional journal note.</p><textarea id="notes" rows="7" placeholder="Write about your day, emotions, thoughts, or anything on your mind...">${esc(c.notes)}</textarea>`;
+return shell(`<div class="content checkin-layout"><button class="btn outline" data-action="dashboard">← Dashboard</button><h1 style="margin-bottom:5px">Daily Wellness Check-In</h1><p class="muted">Step ${c.step} of 5</p><div class="progress"><div style="width:${c.step*20}%"></div></div><div style="margin-top:20px">${Card(body)}</div><div class="actions">${Button({text:"Previous",on:"prev",kind:"secondary",disabled:c.step===1})}${c.step<5?Button({text:"Next →",on:"next"}):Button({text:"Save Check-In ✓",on:"submit"})}</div></div>`);
+}
+function summary(c){let s=c.stress,e=c.energy;return c.mood==="great"||c.mood==="good"?`You reported a ${moodInfo[c.mood].label.toLowerCase()} mood. Keep noticing the routines that support it.`:s>=7?`You reported higher stress today. A short break, breathing exercise, or conversation with someone you trust may help.`:`You reported feeling ${moodInfo[c.mood]?.label.toLowerCase()||"okay"}. Be gentle with yourself and keep observing your patterns.`}
+
+function insights(){
+const last=state.data.slice(-7),m=avg(last.map(x=>moodInfo[x.mood].score)),s=avg(last.map(x=>x.stress)),sl=avg(last.map(x=>x.sleep)),e=avg(last.map(x=>x.energy));
+return shell(`<div class="content"><div class="page-head"><div><h1>AI Wellness Insights</h1><p class="muted">Understand recent patterns without turning them into diagnoses.</p></div></div>
+<div class="grid stats">${Card(`<span class="small muted">Mood score</span><div class="stat-value">${m}</div>`)}${Card(`<span class="small muted">Stress</span><div class="stat-value">${s}/10</div>`)}${Card(`<span class="small muted">Sleep</span><div class="stat-value">${sl}h</div>`)}${Card(`<span class="small muted">Energy</span><div class="stat-value">${e}/10</div>`)}</div>
+<div class="grid charts">${Card(`<h3>Mood trend</h3>${chart(last,"mood","Mood score",true)}`,"chart")}${Card(`<h3>Stress trend</h3>${chart(last,"stress","Stress",false)}`,"chart")}</div>
+${Card(`<h2 class="section-title">AI Summary</h2><p class="muted">${insight(last)}</p><p class="small muted">These observations are generated from self-reported data and should not be treated as medical advice.</p>`)}
+${Card(`<h3>Sleep & Mood Relationship</h3><p class="muted">${sleepInsight(state.data)}</p><h3 style="margin-top:20px">Stress Comparison</h3><p class="muted">${stressInsight(state.data)}</p>`)}
+</div>`);
+}
+
+function journal(){
+return shell(`<div class="content"><div class="page-head"><div><h1>Wellness Journal</h1><p class="muted">Keep private notes about your day and emotional patterns.</p></div>${Button({text:"＋ New Entry",on:"newjournal"})}</div>
+<div id="journalList">${state.journal.length?state.journal.slice().reverse().map(j=>Card(`<div class="journal-item"><div><b>${esc(j.date)}</b> ${moodInfo[j.mood].emoji}<p style="white-space:pre-wrap">${esc(j.content)}</p>${j.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><button class="btn danger" data-delete-journal="${j.id}">Delete</button></div>`)).join(""):Card(`<h3>No journal entries yet</h3><p class="muted">A short note can help you notice patterns over time.</p>`)}</div></div>`);
+}
+function journalModal(){return `<div class="auth" style="position:fixed;inset:0;background:rgba(28,25,23,.45);z-index:80"><div class="card" style="width:min(600px,100%)"><h2>New Journal Entry</h2><div class="field"><label>Mood</label><select id="jMood">${Object.entries(moodInfo).map(([k,v])=>`<option value="${k}">${v.emoji} ${v.label}</option>`).join("")}</select></div><div class="field"><label>Entry</label><textarea id="jContent" rows="8" placeholder="How was your day?"></textarea></div><div class="actions">${Button({text:"Cancel",on:"closemodal",kind:"secondary"})}${Button({text:"Save Entry",on:"savejournal"})}</div></div></div>`}
+
+function wellness(){
+const cards=[
+["🌬️","Stress Relief","Try 4-4 breathing: inhale for 4 seconds, exhale for 4 seconds, repeat for a few rounds."],
+["🌙","Sleep Routine","Keep a consistent wind-down period and reduce stimulating screen use before bed."],
+["🚶","Move Your Body","A short walk or gentle stretch can be a useful reset between tasks."],
+["🤝","Social Well-Being","Consider checking in with a trusted friend, family member, mentor or professional."],
+["🎯","Focus","Try a 25-minute focused work block followed by a short break."],
+["📝","Reflect","Write one thing that went well and one thing you would like to change tomorrow."]
+];
+return shell(`<div class="content"><div class="page-head"><div><h1>Wellness Hub</h1><p class="muted">Small, practical habits you can try today.</p></div></div><div class="grid wellness-grid">${cards.map(c=>Card(`<div style="font-size:34px">${c[0]}</div><h3>${c[1]}</h3><p class="muted">${c[2]}</p>${Button({text:"Try this",on:"toast:"+c[1],kind:"outline",})}`,"recommendation")).join("")}</div>${Card(`<h3>Need Support?</h3><p class="muted">If you are experiencing severe emotional distress or feel unsafe, reach out to a trusted person or qualified mental-health professional. If there is immediate danger, contact your local emergency services.</p>`)}</div>`);
+}
+function privacy(){
+return shell(`<div class="content"><div class="page-head"><div><h1>Privacy & Settings</h1><p class="muted">Control your local demo data and preferences.</p></div></div>${Card(`<div class="settings-row"><div><b>Daily reminders</b><div class="small muted">Show reminder preference in this demo</div></div><button class="toggle ${state.reminders?"on":""}" data-toggle="reminders"><span></span></button></div><div class="settings-row"><div><b>Account</b><div class="small muted">${esc(state.user.email)}</div></div><button class="btn secondary" data-action="logout">Log out</button></div><div class="settings-row"><div><b>Download My Data</b><div class="small muted">Export your wellness entries as JSON.</div></div><button class="btn outline" data-action="download">Download</button></div><div class="settings-row"><div><b>Delete My Data</b><div class="small muted">This clears local wellness and journal records.</div></div><button class="btn danger" data-action="delete">Delete Data</button></div>`)}${Card(`<h3>Privacy Note</h3><p class="muted">This standalone demo stores data in your browser's localStorage. It does not send your wellness entries to a server. A production deployment should add secure authentication, encryption, access controls, retention rules and a reviewed privacy policy.</p>`)}${Card(`<h3>Safety</h3><p class="muted">MindGuard AI is not a medical device, diagnosis system, or emergency service. Seek qualified professional support when you need clinical care.</p>`)}</div>`);
+}
+
+function render(){
+let root=document.getElementById("root");
+if(state.page==="landing"&&!state.user)root.innerHTML=landing();
+else if(state.page==="auth"&&!state.user)root.innerHTML=auth();
+else if(!state.user){state.page="landing";save();root.innerHTML=landing()}
+else if(state.page==="dashboard")root.innerHTML=dashboard();
+else if(state.page==="checkin")root.innerHTML=checkin();
+else if(state.page==="insights")root.innerHTML=insights();
+else if(state.page==="journal")root.innerHTML=journal();
+else if(state.page==="wellness")root.innerHTML=wellness();
+else if(state.page==="privacy")root.innerHTML=privacy();
+bind();
+}
+
+function bind(){
+document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",e=>{
+e.preventDefault();const a=b.dataset.action;
+if(a==="landing"||a==="auth"||a==="dashboard"||a==="checkin"||a==="insights"||a==="journal"||a==="wellness"||a==="privacy"){if(a==="landing"||a==="auth")state.user=null;go(a)}
+else if(a==="logout")logout();
+else if(a==="features"){document.getElementById("features")?.scrollIntoView({behavior:"smooth"})}
+else if(a==="prev"){state.checkDraft.step=Math.max(1,state.checkDraft.step-1);save();render()}
+else if(a==="next"){if(state.checkDraft.step===1&&!state.checkDraft.mood){toast("Please select a mood.");return}state.checkDraft.step++;save();render()}
+else if(a==="submit"){saveCheck()}
+else if(a==="newjournal"){document.body.insertAdjacentHTML("beforeend",journalModal());bind()}
+else if(a==="closemodal"){document.querySelector(".auth[style*='position:fixed']")?.remove()}
+else if(a==="savejournal"){saveJournal()}
+else if(a==="download")downloadData()
+else if(a==="delete"){if(confirm("Delete all wellness and journal data?")){state.data=defaultData();state.journal=[];save();toast("Data deleted.");render()}}
+else if(a.startsWith("toast:"))toast(a.slice(6)+" — small steps count.");
+}));
+document.querySelectorAll("[data-mood]").forEach(b=>b.addEventListener("click",()=>{state.checkDraft.mood=b.dataset.mood;save();render()}));
+document.querySelectorAll("[data-sleep]").forEach(b=>b.addEventListener("click",()=>{state.checkDraft.sleep=b.dataset.sleep;save();render()}));
+const stress=document.getElementById("stress");if(stress)stress.addEventListener("input",()=>{state.checkDraft.stress=+stress.value;const n=stress.nextElementSibling;n.textContent=stress.value});
+const energy=document.getElementById("energy");if(energy)energy.addEventListener("input",()=>{state.checkDraft.energy=+energy.value;const n=energy.nextElementSibling;n.textContent=energy.value});
+const notes=document.getElementById("notes");if(notes)notes.addEventListener("input",()=>state.checkDraft.notes=notes.value);
+document.querySelectorAll("[data-toggle]").forEach(b=>b.addEventListener("click",()=>{state.reminders=!state.reminders;save();render()}));
+document.querySelectorAll("[data-delete-journal]").forEach(b=>b.addEventListener("click",()=>{state.journal=state.journal.filter(j=>j.id!==b.dataset.deleteJournal);save();render()}));
+const af=document.getElementById("authForm");if(af)af.addEventListener("submit",e=>{e.preventDefault();const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;const signup=document.getElementById("nameField")&&!document.getElementById("nameField").classList.contains("hidden");if(password.length<6){document.getElementById("authError").textContent="Password must contain at least 6 characters.";return}const name=signup?(document.getElementById("name").value.trim()||"Alex"):"Alex";state.user={name,email,theme:"light"};state.checkDraft=null;state.page="dashboard";save();render()});
+const sw=document.getElementById("switchAuth");if(sw)sw.addEventListener("click",()=>{const nf=document.getElementById("nameField"),title=document.getElementById("authTitle"),sub=document.getElementById("authSub"),submit=document.getElementById("authSubmit");const signup=nf.classList.toggle("hidden")===false;title.textContent=signup?"Get Started":"Welcome Back";sub.textContent=signup?"Begin your wellness journey":"Monitor your mental wellness";submit.textContent=signup?"Create Account":"Sign In";sw.textContent=signup?"Already have an account? Sign in":"Don't have an account? Sign up"});
+}
+function saveCheck(){
+const c=state.checkDraft;if(!c.mood){toast("Please select a mood.");return}
+const sleepMap={"very-poor":2,"poor":4,"average":6,"good":8,"excellent":9.5};
+const wellness=Math.round((moodInfo[c.mood].score+(10-c.stress)*5+c.energy*5+sleepMap[c.sleep]*4)/4);
+const entry={date:today(),mood:c.mood,stress:c.stress,sleep:sleepMap[c.sleep],energy:c.energy,wellness,notes:c.notes||"",dateLabel:new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"})};
+state.data=[...state.data.filter(x=>x.date!==today()),entry];state.checkDraft={...c,done:true};save();render();
+}
+function saveJournal(){
+const content=document.getElementById("jContent").value.trim();if(!content){toast("Write something first.");return}
+state.journal.push({id:String(Date.now()),date:today(),mood:document.getElementById("jMood").value,content,tags:["daily"]});save();document.querySelector(".auth[style*='position:fixed']")?.remove();render();toast("Journal entry saved.");
+}
+function downloadData(){
+const blob=new Blob([JSON.stringify({user:state.user,wellness:state.data,journal:state.journal},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="mindguard-data.json";a.click();URL.revokeObjectURL(url);
+}
+render();
+})();
+</script>
+</body>
+</html>
